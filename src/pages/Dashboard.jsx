@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import StatCard from '../components/StatCard'
+import BasketBar from '../components/BasketBar'
+import { useState, useEffect } from 'react'
 
 function Dashboard() {
   const [creditsEarned, setCreditsEarned] = useState(124)
@@ -8,6 +10,9 @@ function Dashboard() {
     { id: 3, name: 'Compiler Design', credits: 3, grade: '—', semester: 'Sem 6', status: 'Pending' },
     { id: 4, name: 'Machine Learning', credits: 3, grade: '—', semester: 'Sem 6', status: 'Planned' },
   ])
+  useEffect(() => {
+    console.log('Dashboard loaded')
+  }, [])
 
   function toggleStatus(id) {
     setCourses(courses.map(course => {
@@ -32,54 +37,18 @@ function Dashboard() {
       </section>
 
       <section className="stats-section">
-        <div className="stat-card">
-          <h2>{creditsEarned}</h2>
-          <p>Credits Earned</p>
-        </div>
-        <div className="stat-card">
-          <h2>36</h2>
-          <p>Credits Remaining</p>
-        </div>
-        <div className="stat-card">
-          <h2>8.4</h2>
-          <p>Current CGPA</p>
-        </div>
-        <div className="stat-card">
-          <h2>3</h2>
-          <p>Pending Baskets</p>
-        </div>
+      <StatCard value={creditsEarned} label="Credits Earned" />
+      <StatCard value={36} label="Credits Remaining" />
+      <StatCard value={8.4} label="Current CGPA" />
+      <StatCard value={3} label="Pending Baskets" />
       </section>
 
       <section className="basket-section">
-        <h2>Basket-wise Progress</h2>
-        <div className="basket-item">
-          <span>Core Courses</span>
-          <div className="progress-track">
-            <div className="progress-fill" style={{width: '88%', backgroundColor: '#1D9E75'}}></div>
-          </div>
-          <span>88%</span>
-        </div>
-        <div className="basket-item">
-          <span>Electives</span>
-          <div className="progress-track">
-            <div className="progress-fill" style={{width: '60%', backgroundColor: '#378ADD'}}></div>
-          </div>
-          <span>60%</span>
-        </div>
-        <div className="basket-item">
-          <span>Open Electives</span>
-          <div className="progress-track">
-            <div className="progress-fill" style={{width: '40%', backgroundColor: '#EF9F27'}}></div>
-          </div>
-          <span>40%</span>
-        </div>
-        <div className="basket-item">
-          <span>Lab / Project</span>
-          <div className="progress-track">
-            <div className="progress-fill" style={{width: '75%', backgroundColor: '#7F77DD'}}></div>
-          </div>
-          <span>75%</span>
-        </div>
+      <h2>Basket-wise Progress</h2>
+      <BasketBar label="Core Courses" percentage={88} color="#1D9E75" />
+      <BasketBar label="Electives" percentage={60} color="#378ADD" />
+      <BasketBar label="Open Electives" percentage={40} color="#EF9F27" />
+      <BasketBar label="Lab / Project" percentage={75} color="#7F77DD" />
       </section>
 
       <section className="recent-courses">
